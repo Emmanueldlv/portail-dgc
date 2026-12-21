@@ -1,0 +1,108 @@
+import type { AgentAnnuaire } from "@/types/portal";
+
+const AGENTS_MOCK: AgentAnnuaire[] = [
+  {
+    id: "agt-01",
+    nomComplet: "Marc-Antoine Ndong",
+    initiales: "MN",
+    poste: "Chargé d'études SI & Statistiques",
+    service: "Système d'Information, Études et Statistique",
+    role: "Agent",
+    email: "m.ndong@commerce.gouv.ga",
+    telephone: "+241 01 76 12 34",
+    bureau: "Bât. A — Bureau 204",
+    actif: true,
+  },
+  {
+    id: "agt-02",
+    nomComplet: "Célestin Mboumba",
+    initiales: "CM",
+    poste: "Chef de service SI, Études et Statistique",
+    service: "Système d'Information, Études et Statistique",
+    role: "Responsable de service",
+    email: "c.mboumba@commerce.gouv.ga",
+    telephone: "+241 01 76 12 10",
+    bureau: "Bât. A — Bureau 201",
+    actif: true,
+  },
+  {
+    id: "agt-03",
+    nomComplet: "Nadine Moussavou",
+    initiales: "NM",
+    poste: "Administratrice des systèmes d'information",
+    service: "Système d'Information, Études et Statistique",
+    role: "Administrateur SI",
+    email: "n.moussavou@commerce.gouv.ga",
+    telephone: "+241 01 76 12 15",
+    bureau: "Bât. A — Salle serveurs / 202",
+    actif: true,
+  },
+  {
+    id: "agt-04",
+    nomComplet: "Sylvie Obiang",
+    initiales: "SO",
+    poste: "Inspectrice du commerce intérieur",
+    service: "Régulation & Contrôle",
+    role: "Agent",
+    email: "s.obiang@commerce.gouv.ga",
+    telephone: "+241 01 76 14 22",
+    bureau: "Bât. B — Bureau 108",
+    actif: true,
+  },
+  {
+    id: "agt-05",
+    nomComplet: "Jean-Paul Ekomy",
+    initiales: "JE",
+    poste: "Responsable Brigade de Contrôle",
+    service: "Régulation & Contrôle",
+    role: "Responsable de service",
+    email: "jp.ekomy@commerce.gouv.ga",
+    telephone: "+241 01 76 14 01",
+    bureau: "Bât. B — Bureau 101",
+    actif: true,
+  },
+  {
+    id: "agt-06",
+    nomComplet: "Hélène Nzeng",
+    initiales: "HN",
+    poste: "Secrétaire Générale de la DGC",
+    service: "Direction Générale",
+    role: "Responsable de service",
+    email: "h.nzeng@commerce.gouv.ga",
+    telephone: "+241 01 76 10 02",
+    bureau: "Bât. A — 3e étage / 302",
+    actif: true,
+  },
+  {
+    id: "agt-07",
+    nomComplet: "Fabrice Ondo",
+    initiales: "FO",
+    poste: "Analyste PME-PMI & Entrepreneuriat",
+    service: "Appui aux PME-PMI",
+    role: "Agent",
+    email: "f.ondo@commerce.gouv.ga",
+    telephone: "+241 01 76 15 18",
+    bureau: "Bât. B — Bureau 212",
+    actif: true,
+  },
+  {
+    id: "agt-08",
+    nomComplet: "Clarisse Bivigou",
+    initiales: "CB",
+    poste: "Chargée des affaires administratives",
+    service: "Affaires Administratives & RH",
+    role: "Agent",
+    email: "c.bivigou@commerce.gouv.ga",
+    telephone: "+241 01 76 11 09",
+    bureau: "Bât. A — Bureau 105",
+    actif: true,
+  },
+];
+
+export function getAgentsAnnuaire(): AgentAnnuaire[] {
+  return AGENTS_MOCK;
+}
+
+export function getServicesAnnuaire(): string[] {
+  return Array.from(new Set(AGENTS_MOCK.map((agent) => agent.service))).sort();
+}

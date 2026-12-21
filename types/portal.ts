@@ -92,6 +92,112 @@ export interface DocumentApercu {
   dateAjout: string;
 }
 
+export interface DossierDocument {
+  id: string;
+  nom: string;
+  parentId: string | null;
+  acces: NiveauAcces;
+  service?: string;
+}
+
+export interface DocumentItem {
+  id: string;
+  nom: string;
+  dossierId: string;
+  format: FormatDocument;
+  taille: string;
+  tailleOctets: number;
+  acces: NiveauAcces;
+  service: string;
+  ajoutePar: string;
+  dateAjout: string;
+  description?: string;
+}
+
+export interface AgentAnnuaire {
+  id: string;
+  nomComplet: string;
+  initiales: string;
+  poste: string;
+  service: string;
+  role: RoleUtilisateur;
+  email: string;
+  telephone: string;
+  bureau: string;
+  actif: boolean;
+}
+
+export interface ArticleVeille {
+  id: string;
+  titre: string;
+  resume: string;
+  source: string;
+  urlSource: string;
+  datePublication: string;
+  tags: string[];
+  ajoutePar: string;
+  tempsLecture: string;
+}
+
+export interface EtapeChronologie {
+  id: string;
+  date: string;
+  auteur: string;
+  message: string;
+  statut?: StatutDemande;
+}
+
+export interface DemandeInterne {
+  id: string;
+  numero: string;
+  objet: string;
+  description: string;
+  categorie: string;
+  priorite: "Normale" | "Haute" | "Urgente";
+  statut: StatutDemande;
+  demandeur: string;
+  service: string;
+  dateCreation: string;
+  chronologie: EtapeChronologie[];
+}
+
+export interface CompteUtilisateur {
+  id: string;
+  nomComplet: string;
+  email: string;
+  poste: string;
+  service: string;
+  role: RoleUtilisateur;
+  actif: boolean;
+  dateCreation: string;
+  derniereConnexion: string;
+}
+
+export interface ServiceDGC {
+  id: string;
+  nom: string;
+  sigle: string;
+  responsable: string;
+  effectif: number;
+}
+
+export type TypeActionJournal =
+  | "Connexion"
+  | "Publication"
+  | "Téléversement"
+  | "Désactivation"
+  | "Demande";
+
+export interface EntreeJournal {
+  id: string;
+  horodatage: string;
+  utilisateur: string;
+  role: RoleUtilisateur;
+  type: TypeActionJournal;
+  action: string;
+  cible: string;
+}
+
 export interface DemandeApercu {
   id: string;
   numero: string;

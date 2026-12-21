@@ -59,6 +59,42 @@ export function QuickShortcuts({
             );
           }
 
+          if (item.module === "Documents") {
+            return (
+              <Link
+                key={item.id}
+                href="/documents"
+                className="flex items-start gap-3 rounded-xl border border-[#DFE3E8] bg-white p-4 shadow-xs transition-colors hover:border-[#0F766E]"
+              >
+                {contenu}
+              </Link>
+            );
+          }
+
+          if (item.module === "Annuaire") {
+            return (
+              <Link
+                key={item.id}
+                href="/annuaire"
+                className="flex items-start gap-3 rounded-xl border border-[#DFE3E8] bg-white p-4 shadow-xs transition-colors hover:border-[#0F766E]"
+              >
+                {contenu}
+              </Link>
+            );
+          }
+
+          if (item.module === "Demandes internes") {
+            return (
+              <Link
+                key={item.id}
+                href="/demandes"
+                className="flex items-start gap-3 rounded-xl border border-[#DFE3E8] bg-white p-4 shadow-xs transition-colors hover:border-[#0F766E]"
+              >
+                {contenu}
+              </Link>
+            );
+          }
+
           return (
             <div
               key={item.id}
