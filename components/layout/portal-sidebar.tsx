@@ -9,11 +9,14 @@ import {
   FolderOpen,
   Home,
   LogOut,
+  MessageSquare,
   Newspaper,
   ScrollText,
   Settings,
+  ShieldAlert,
   Users,
 } from "lucide-react";
+import { getNonLusTotal } from "@/lib/data/messagerie";
 import { cn } from "@/lib/utils";
 
 interface NavItem {
@@ -41,9 +44,21 @@ const ELEMENTS_NAVIGATION: NavItem[] = [
     section: "principal",
   },
   {
+    label: "Messagerie",
+    href: "/messagerie",
+    icon: MessageSquare,
+    section: "principal",
+  },
+  {
     label: "Administration",
     href: "/admin",
     icon: Settings,
+    section: "administration",
+  },
+  {
+    label: "Accès exceptionnels",
+    href: "/admin/acces-exceptionnels",
+    icon: ShieldAlert,
     section: "administration",
   },
   {
@@ -83,14 +98,21 @@ export function PortalSidebar({
           onClick={onNavigate}
           aria-current={estActif ? "page" : undefined}
           className={cn(
-            "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+            "flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
             estActif
               ? "bg-[#F0FDFA] text-[#0F766E]"
               : "text-[#475569] hover:bg-[#F5F6F8] hover:text-[#0F172A]"
           )}
         >
-          <Icone className="size-4 shrink-0" aria-hidden="true" />
-          <span className="truncate">{item.label}</span>
+          <span className="flex min-w-0 items-center gap-3">
+            <Icone className="size-4 shrink-0" aria-hidden="true" />
+            <span className="truncate">{item.label}</span>
+          </span>
+          {item.href === "/messagerie" && getNonLusTotal() > 0 && (
+            <span className="inline-flex min-w-5 shrink-0 items-center justify-center rounded-full bg-[#3341C2] px-1.5 py-0.5 text-[10px] font-semibold text-white">
+              {getNonLusTotal()}
+            </span>
+          )}
         </Link>
       );
     }

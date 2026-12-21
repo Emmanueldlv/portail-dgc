@@ -1,7 +1,8 @@
 export type RoleUtilisateur =
   | "Agent"
   | "Responsable de service"
-  | "Administrateur SI";
+  | "Administrateur SI"
+  | "Direction";
 
 export type NiveauAcces = "Tous" | "Service" | "Restreint";
 
@@ -196,6 +197,63 @@ export interface EntreeJournal {
   type: TypeActionJournal;
   action: string;
   cible: string;
+}
+
+export interface PieceJointeMessage {
+  nom: string;
+  taille: string;
+  tailleOctets: number;
+  format: FormatDocument;
+}
+
+export interface Message {
+  id: string;
+  conversationId: string;
+  auteurId: string;
+  auteurNom: string;
+  texte: string;
+  date: string;
+  jour: string;
+  pieceJointe?: PieceJointeMessage;
+  statut: "envoyé" | "lu";
+  supprime?: boolean;
+}
+
+export interface Conversation {
+  id: string;
+  type: "directe" | "groupe";
+  nom: string;
+  participants: string[];
+  dernierMessage: string;
+  heureDernierMessage: string;
+  nonLus: number;
+  referenceDemande?: string;
+}
+
+export type MotifAccesExceptionnel =
+  | "Litige grave"
+  | "Enquête interne"
+  | "Injonction d'une autorité";
+
+export type StatutDossierAcces =
+  | "En attente"
+  | "Approuvé"
+  | "Refusé"
+  | "Expiré";
+
+export interface DossierAcces {
+  id: string;
+  numero: string;
+  conversationId: string;
+  conversationNom: string;
+  motif: MotifAccesExceptionnel;
+  referenceAutorisation: string;
+  justification: string;
+  demandeur: string;
+  validateur?: string;
+  statut: StatutDossierAcces;
+  dateCreation: string;
+  dateExpiration?: string;
 }
 
 export interface DemandeApercu {

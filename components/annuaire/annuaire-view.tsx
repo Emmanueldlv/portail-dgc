@@ -12,6 +12,7 @@ const STYLE_ROLE: Record<RoleUtilisateur, string> = {
   Agent: "border-[#DFE3E8] bg-[#F5F6F8] text-[#475569]",
   "Responsable de service": "border-[#99F6E4] bg-[#F0FDFA] text-[#0F766E]",
   "Administrateur SI": "border-sky-200 bg-sky-50 text-sky-800",
+  Direction: "border-[#C7CCF6] bg-[#EEF0FF] text-[#3341C2]",
 };
 
 export function AnnuaireView({

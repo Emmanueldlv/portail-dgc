@@ -165,6 +165,14 @@ const DEMANDES_FICTIVES: DemandeApercu[] = [
 
 const NOTIFICATIONS_FICTIVES: NotificationApercu[] = [
   {
+    id: "notif-00",
+    titre: "Accès exceptionnel signalé",
+    description:
+      "Votre conversation a fait l'objet d'un accès exceptionnel (AEX-0001).",
+    horodatage: "Il y a 10 min",
+    lue: false,
+  },
+  {
     id: "notif-01",
     titre: "Demande DEM-0043 mise à jour",
     description: "Le statut est passé à « En cours » par le service SI.",
