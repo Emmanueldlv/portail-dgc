@@ -15,6 +15,11 @@ export const metadata: Metadata = {
   },
   description:
     "Portail web collaboratif interne de la Direction Générale du Commerce — Ministère du Commerce, des PME-PMI et de l'Entrepreneuriat des Jeunes (Gabon).",
+  icons: {
+    icon: "/images/logo-dgc.jpg",
+    shortcut: "/images/logo-dgc.jpg",
+    apple: "/images/logo-dgc.jpg",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
