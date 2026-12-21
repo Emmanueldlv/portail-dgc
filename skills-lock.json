@@ -1,0 +1,96 @@
+{
+  "skills": {
+    "banner-design": {
+      "commit": "b8226e237e5815461b704137c615b7140033b2b7",
+      "computedHash": "4b22f6f48afc6fcd72e6f3ae106a4dca11b33b88221efded1f5c62d8f9afb50d",
+      "skillPath": ".claude/skills/banner-design/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "brand": {
+      "commit": "b8226e237e5815461b704137c615b7140033b2b7",
+      "computedHash": "326390a8b57dc7a800b1a88a309431d3235b5376e8100573507d9af57a1f2b1d",
+      "skillPath": ".claude/skills/brand/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "design": {
+      "commit": "b8226e237e5815461b704137c615b7140033b2b7",
+      "computedHash": "13413f706f11f09039663e45558111ec56f31bf950fb8f953aeeb81a6767c0c0",
+      "skillPath": ".claude/skills/design/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "design-system": {
+      "commit": "b8226e237e5815461b704137c615b7140033b2b7",
+      "computedHash": "1f7386605dedb891b576cf97df57e7887ae669c98b89f08ab410585ce8642f39",
+      "skillPath": ".claude/skills/design-system/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "nextjs-app-router-patterns": {
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "computedHash": "39b84480d3a62355fd1199173dc70b97efe1daf6dbfae560cc7b85e127934a98",
+      "skillPath": "plugins/frontend-mobile-development/skills/nextjs-app-router-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "security-audit": {
+      "commit": "ff650ce44f8b1a794a741b49da6288aebba4a137",
+      "computedHash": "b61baa672b9846b5312eebe9986b0dd90e0b3e6765f53100e700bd2ee0238bc6",
+      "skillPath": "skills/security-audit/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "slides": {
+      "commit": "b8226e237e5815461b704137c615b7140033b2b7",
+      "computedHash": "059825b15a508a5f1533ab646f968ffcbcdbb8eadd76c2d122151bfbcf19d287",
+      "skillPath": ".claude/skills/slides/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "typescript-advanced-types": {
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "computedHash": "4ec5abb7c8d48abd6dfea0c4acd9816b5e114ac4c8da9be0fdac68bed92e9abf",
+      "skillPath": "plugins/javascript-typescript/skills/typescript-advanced-types/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "ui-styling": {
+      "commit": "b8226e237e5815461b704137c615b7140033b2b7",
+      "computedHash": "d22a868f280a7a72ac59b5254a5eea8564d74b754479190136a1fd0d06dada95",
+      "skillPath": ".claude/skills/ui-styling/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "ui-ux-pro-max": {
+      "commit": "b8226e237e5815461b704137c615b7140033b2b7",
+      "computedHash": "8b0f4b45ae55d577dd8fb0322fabc0d09c1ec7c1b31e1982aa13376712521b4b",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "vercel-composition-patterns": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "b65525acaa709f7565aefd21d5def822cb4169cb1e78cd0e4fef630f084ff088",
+      "skillPath": "skills/composition-patterns/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
