@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { Suspense, useState, type ReactNode } from "react";
 import type { NotificationApercu, UtilisateurCourant } from "@/types/portal";
 import { PortalSidebar } from "@/components/layout/portal-sidebar";
 import { PortalTopbar } from "@/components/layout/portal-topbar";
@@ -23,7 +23,9 @@ export function PortalShell({
     <div className="flex min-h-screen bg-[#F5F6F8]">
       {/* Barre latérale fixe sur ordinateur */}
       <aside className="hidden w-64 shrink-0 border-r border-[#DFE3E8] bg-white lg:fixed lg:inset-y-0 lg:block">
-        <PortalSidebar />
+        <Suspense fallback={<div className="h-full w-full bg-white" />}>
+          <PortalSidebar />
+        </Suspense>
       </aside>
 
       {/* Tiroir mobile / tablette */}
@@ -33,7 +35,9 @@ export function PortalShell({
           className="w-[85vw] max-w-72 border-[#DFE3E8] bg-white p-0"
         >
           <SheetTitle className="sr-only">Menu de navigation</SheetTitle>
-          <PortalSidebar onNavigate={() => setMobileMenuOuvert(false)} />
+          <Suspense fallback={<div className="h-full w-full bg-white" />}>
+            <PortalSidebar onNavigate={() => setMobileMenuOuvert(false)} />
+          </Suspense>
         </SheetContent>
       </Sheet>
 
