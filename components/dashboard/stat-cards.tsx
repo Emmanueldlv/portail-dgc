@@ -31,7 +31,7 @@ export function StatCards({
                 <p className="text-xs font-medium text-[#475569]">
                   {stat.libelle}
                 </p>
-                <p className="text-2xl font-semibold tracking-tight text-[#0F172A]">
+                <p className="text-2xl font-semibold tracking-tight text-[#0F172A] tabular-nums">
                   {stat.valeur}
                 </p>
                 <p className="text-xs text-[#8492A6]">{stat.precision}</p>

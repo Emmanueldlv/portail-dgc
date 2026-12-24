@@ -165,6 +165,14 @@ const DEMANDES_FICTIVES: DemandeApercu[] = [
 
 const NOTIFICATIONS_FICTIVES: NotificationApercu[] = [
   {
+    id: "notif-agenda",
+    titre: "Rappel de réunion — Aujourd'hui 09:30",
+    description:
+      "Comité de suivi des mercuriales — Salle de conférence (3e étage). Rappel 1 h avant.",
+    horodatage: "À l'instant",
+    lue: false,
+  },
+  {
     id: "notif-00",
     titre: "Accès exceptionnel signalé",
     description:

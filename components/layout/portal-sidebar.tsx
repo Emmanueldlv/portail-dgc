@@ -5,7 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   BookOpen,
+  CalendarDays,
   ClipboardList,
+  FileCheck2,
   FolderOpen,
   Home,
   LogOut,
@@ -47,6 +49,18 @@ const ELEMENTS_NAVIGATION: NavItem[] = [
     label: "Messagerie",
     href: "/messagerie",
     icon: MessageSquare,
+    section: "principal",
+  },
+  {
+    label: "Agenda & réunions",
+    href: "/agenda",
+    icon: CalendarDays,
+    section: "principal",
+  },
+  {
+    label: "Validation documents",
+    href: "/validation",
+    icon: FileCheck2,
     section: "principal",
   },
   {

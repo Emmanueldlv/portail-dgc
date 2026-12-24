@@ -1,0 +1,197 @@
+import type { DocumentValidation } from "@/types/portal";
+
+const VALIDATIONS_MOCK: DocumentValidation[] = [
+  {
+    id: "val-01",
+    titre: "Rapport mensuel — Statistiques commerciales Déc. 2026",
+    nomFichier: "RAPPORT_SIES_2026_12.pdf",
+    categorie: "Rapport d'activité",
+    service: "Système d'Information, Études et Statistique",
+    format: "PDF",
+    taille: "1,6 Mo",
+    statut: "En attente de validation",
+    deposant: "Marc-Antoine Ndong",
+    dateDepot: "22 déc. 2026",
+    description:
+      "Synthèse mensuelle des flux commerciaux et des relevés de prix homologués sur Libreville.",
+    historique: [
+      {
+        id: "act-1",
+        auteur: "Marc-Antoine Ndong",
+        role: "Agent",
+        date: "22 déc. 2026 · 09:10",
+        decision: "Création",
+        commentaire: "Dépôt du brouillon initial.",
+      },
+      {
+        id: "act-2",
+        auteur: "Marc-Antoine Ndong",
+        role: "Agent",
+        date: "22 déc. 2026 · 09:25",
+        decision: "Soumission",
+        commentaire: "Soumis pour relecture et validation avant publication.",
+      },
+    ],
+    versions: [
+      {
+        id: "ver-01-2",
+        numero: "v2",
+        nomFichier: "RAPPORT_SIES_2026_12_v2.pdf",
+        date: "22 déc. 2026 · 09:25",
+        auteur: "Marc-Antoine Ndong",
+        statut: "Version officielle",
+        taille: "1,6 Mo",
+        note: "Version actuelle soumise à validation avec consolidation des prix de Libreville.",
+      },
+      {
+        id: "ver-01-1",
+        numero: "v1",
+        nomFichier: "RAPPORT_SIES_2026_12_v1.pdf",
+        date: "21 déc. 2026 · 15:40",
+        auteur: "Marc-Antoine Ndong",
+        statut: "Archive",
+        taille: "1,4 Mo",
+        note: "Première mouture interne avant ajout des tableaux provinciaux.",
+      },
+    ],
+  },
+  {
+    id: "val-02",
+    titre: "Note de service — Permanences de janvier 2027",
+    nomFichier: "Note_Service_Permanences_Jan2027.docx",
+    categorie: "Note de service",
+    service: "Direction Générale",
+    format: "Word",
+    taille: "480 Ko",
+    statut: "Validé / Publié",
+    deposant: "Clarisse Bivigou",
+    dateDepot: "18 déc. 2026",
+    description:
+      "Calendrier des permanences administratives pour assurer la continuité de l'accueil des usagers.",
+    historique: [
+      {
+        id: "act-3",
+        auteur: "Clarisse Bivigou",
+        role: "Agent",
+        date: "18 déc. 2026 · 10:00",
+        decision: "Soumission",
+        commentaire: "Planning harmonisé avec les chefs de service.",
+      },
+      {
+        id: "act-4",
+        auteur: "Hélène Nzeng",
+        role: "Direction",
+        date: "18 déc. 2026 · 14:30",
+        decision: "Approbation",
+        commentaire: "Document conforme. Publié pour tous les services.",
+      },
+    ],
+    versions: [
+      {
+        id: "ver-02-2",
+        numero: "v2",
+        nomFichier: "Note_Service_Permanences_Jan2027_v2.docx",
+        date: "18 déc. 2026 · 14:30",
+        auteur: "Hélène Nzeng",
+        statut: "Version officielle",
+        taille: "480 Ko",
+        note: "Version approuvée et diffusée.",
+      },
+      {
+        id: "ver-02-1",
+        numero: "v1",
+        nomFichier: "Note_Service_Permanences_Jan2027_v1.docx",
+        date: "17 déc. 2026 · 16:10",
+        auteur: "Clarisse Bivigou",
+        statut: "Archive",
+        taille: "450 Ko",
+        note: "Version initiale avant ajustement des dates.",
+      },
+    ],
+  },
+  {
+    id: "val-03",
+    titre: "Grille tarifaire — Contrôle des marchés T1 2027",
+    nomFichier: "Grille_Tarifaire_T1_2027.xlsx",
+    categorie: "Procédure",
+    service: "Régulation & Contrôle",
+    format: "Excel",
+    taille: "790 Ko",
+    statut: "Refusé",
+    deposant: "Sylvie Obiang",
+    dateDepot: "19 déc. 2026",
+    description:
+      "Tableau de référence destiné aux inspections commerciales du premier trimestre.",
+    historique: [
+      {
+        id: "act-5",
+        auteur: "Sylvie Obiang",
+        role: "Agent",
+        date: "19 déc. 2026 · 11:05",
+        decision: "Soumission",
+        commentaire: "Version consolidée transmise pour validation.",
+      },
+      {
+        id: "act-6",
+        auteur: "Jean-Paul Ekomy",
+        role: "Responsable de service",
+        date: "19 déc. 2026 · 16:20",
+        decision: "Refus",
+        commentaire:
+          "Il manque la colonne des unités de mesure pour les produits importés et la date d'effet sur Owendo.",
+      },
+    ],
+    versions: [
+      {
+        id: "ver-03-1",
+        numero: "v1",
+        nomFichier: "Grille_Tarifaire_T1_2027_v1.xlsx",
+        date: "19 déc. 2026 · 11:05",
+        auteur: "Sylvie Obiang",
+        statut: "Archive",
+        taille: "790 Ko",
+        note: "Version refusée en attente de correction.",
+      },
+    ],
+  },
+  {
+    id: "val-04",
+    titre: "Charte de nommage des dossiers partagés (v0.9)",
+    nomFichier: "Charte_Nommage_DGC_v09.docx",
+    categorie: "Procédure",
+    service: "Système d'Information, Études et Statistique",
+    format: "Word",
+    taille: "350 Ko",
+    statut: "Brouillon",
+    deposant: "Marc-Antoine Ndong",
+    dateDepot: "23 déc. 2026",
+    description:
+      "Projet interne en cours de rédaction avant soumission au chef de service.",
+    historique: [
+      {
+        id: "act-7",
+        auteur: "Marc-Antoine Ndong",
+        role: "Agent",
+        date: "23 déc. 2026 · 08:40",
+        decision: "Création",
+        commentaire: "Enregistré en brouillon.",
+      },
+    ],
+    versions: [
+      {
+        id: "ver-04-1",
+        numero: "v1",
+        nomFichier: "Charte_Nommage_DGC_v09.docx",
+        date: "23 déc. 2026 · 08:40",
+        auteur: "Marc-Antoine Ndong",
+        statut: "Brouillon",
+        taille: "350 Ko",
+        note: "Brouillon initial.",
+      },
+    ],
+  },
+];
+
+export function getDocumentsValidation(): DocumentValidation[] {
+  return VALIDATIONS_MOCK;
+}

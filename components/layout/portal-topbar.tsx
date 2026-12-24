@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Bell, ChevronDown, LogOut, Menu, Search } from "lucide-react";
+import { Bell, ChevronDown, LogOut, Search } from "lucide-react";
 import type { NotificationApercu, UtilisateurCourant } from "@/types/portal";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -19,30 +19,17 @@ import { Input } from "@/components/ui/input";
 interface PortalTopbarProps {
   utilisateur: UtilisateurCourant;
   notifications: NotificationApercu[];
-  onOpenMobileMenu: () => void;
 }
 
 export function PortalTopbar({
   utilisateur,
   notifications,
-  onOpenMobileMenu,
 }: PortalTopbarProps) {
   const nonLues = notifications.filter((n) => !n.lue).length;
 
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-[#DFE3E8] bg-white px-3 sm:gap-3 sm:px-6">
       <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          onClick={onOpenMobileMenu}
-          aria-label="Ouvrir le menu de navigation"
-          className="size-10 shrink-0 lg:hidden"
-        >
-          <Menu className="size-5 text-[#0F172A]" />
-        </Button>
-
         <div className="relative min-w-0 flex-1 sm:max-w-md">
           <Search
             className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#8492A6]"

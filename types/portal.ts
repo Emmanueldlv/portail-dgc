@@ -256,6 +256,78 @@ export interface DossierAcces {
   dateExpiration?: string;
 }
 
+export type StatutReunion = "À venir" | "En cours" | "Terminée" | "Annulée";
+
+export type DelaiRappel = "15 min" | "1 h" | "24 h";
+
+export type ReponseParticipation = "Confirmé" | "En attente" | "Décliné";
+
+export interface ParticipantReunion {
+  agentId: string;
+  nomComplet: string;
+  service: string;
+  reponse: ReponseParticipation;
+}
+
+export interface Reunion {
+  id: string;
+  titre: string;
+  service: string;
+  dateIso: string; // YYYY-MM-DD
+  heureDebut: string; // HH:mm
+  heureFin: string; // HH:mm
+  lieu: string;
+  lienExterne?: string;
+  ordreDuJour: string;
+  rappelDelai: DelaiRappel;
+  rappelEmailPrevu: boolean;
+  statut: StatutReunion;
+  organisateur: string;
+  participants: ParticipantReunion[];
+}
+
+export type StatutValidationDocument =
+  | "Brouillon"
+  | "En attente de validation"
+  | "Validé / Publié"
+  | "Refusé";
+
+export interface ActionValidation {
+  id: string;
+  auteur: string;
+  role: RoleUtilisateur;
+  date: string;
+  decision: "Création" | "Soumission" | "Approbation" | "Refus" | "Correction";
+  commentaire: string;
+}
+
+export interface VersionDocumentValidation {
+  id: string;
+  numero: string; // ex. "v1", "v2"
+  nomFichier: string;
+  date: string;
+  auteur: string;
+  statut: "Version officielle" | "Archive" | "Brouillon";
+  taille: string;
+  note?: string;
+}
+
+export interface DocumentValidation {
+  id: string;
+  titre: string;
+  nomFichier: string;
+  categorie: string;
+  service: string;
+  format: FormatDocument;
+  taille: string;
+  statut: StatutValidationDocument;
+  deposant: string;
+  dateDepot: string;
+  description: string;
+  historique: ActionValidation[];
+  versions: VersionDocumentValidation[];
+}
+
 export interface DemandeApercu {
   id: string;
   numero: string;

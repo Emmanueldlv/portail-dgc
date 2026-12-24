@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Eye, EyeOff, Lock, ShieldCheck } from "lucide-react";
+import { CheckCircle2, Eye, EyeOff, Loader2, Lock, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -14,6 +14,7 @@ export function LoginForm() {
   const [afficherMotDePasse, setAfficherMotDePasse] = useState(false);
   const [memoriserSession, setMemoriserSession] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
+  const [enConnexion, setEnConnexion] = useState(false);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -26,7 +27,15 @@ export function LoginForm() {
     }
 
     setErreur(null);
-    router.push("/");
+    setEnConnexion(true);
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    window.setTimeout(() => {
+      router.push("/");
+    }, prefersReduced ? 0 : 420);
   }
 
   return (
@@ -52,7 +61,7 @@ export function LoginForm() {
           placeholder="prenom.nom@commerce.gouv.ga"
           value={identifiant}
           onChange={(e) => setIdentifiant(e.target.value)}
-          className="h-10 border-[#DFE3E8] bg-white text-[#0F172A] placeholder:text-[#8492A6] focus-visible:border-[#0F766E] focus-visible:ring-[#0F766E]/20"
+          className="h-11 border-[#DFE3E8] bg-white text-[#0F172A] placeholder:text-[#8492A6] focus-visible:border-[#0F766E] focus-visible:ring-[#0F766E]/20"
         />
       </div>
 
@@ -74,7 +83,7 @@ export function LoginForm() {
             placeholder="Saisissez votre mot de passe"
             value={motDePasse}
             onChange={(e) => setMotDePasse(e.target.value)}
-            className="h-10 border-[#DFE3E8] bg-white pr-10 text-[#0F172A] placeholder:text-[#8492A6] focus-visible:border-[#0F766E] focus-visible:ring-[#0F766E]/20"
+            className="h-11 border-[#DFE3E8] bg-white pr-11 text-[#0F172A] placeholder:text-[#8492A6] focus-visible:border-[#0F766E] focus-visible:ring-[#0F766E]/20"
           />
           <button
             type="button"
@@ -113,9 +122,20 @@ export function LoginForm() {
 
       <Button
         type="submit"
-        className="h-10 w-full rounded-lg bg-[#0F766E] text-sm font-medium text-white transition-colors hover:bg-[#0D655E]"
+        disabled={enConnexion}
+        className="h-11 w-full gap-2 rounded-lg bg-[#0F766E] text-sm font-medium text-white transition-colors hover:bg-[#0D655E] disabled:opacity-90"
       >
-        Se connecter
+        {enConnexion ? (
+          <>
+            <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+            <span>Ouverture de l&apos;espace...</span>
+          </>
+        ) : (
+          <>
+            <CheckCircle2 className="size-4 opacity-90" aria-hidden="true" />
+            <span>Se connecter</span>
+          </>
+        )}
       </Button>
 
       <div className="rounded-lg border border-[#DFE3E8] bg-[#F5F6F8] p-3.5 text-xs leading-relaxed text-[#475569]">

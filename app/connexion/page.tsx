@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Building2, FileText, Headset, Newspaper, Users } from "lucide-react";
 import { LoginForm } from "@/components/auth/login-form";
+import { LoginSplash } from "@/components/auth/login-splash";
 
 export const metadata: Metadata = {
   title: "Connexion",
@@ -34,7 +35,8 @@ const POINTS_CLES = [
 
 export default function ConnexionPage() {
   return (
-    <div className="flex min-h-screen flex-col justify-between bg-[#F5F6F8] px-3 py-5 sm:px-6 sm:py-8 lg:px-8">
+    <LoginSplash>
+      <div className="flex min-h-screen flex-col justify-between bg-[#F5F6F8] px-3 py-5 sm:px-6 sm:py-8 lg:px-8">
       <main className="mx-auto flex w-full max-w-5xl flex-1 items-center py-2 sm:py-4">
         <div className="grid w-full grid-cols-1 overflow-hidden rounded-xl border border-[#DFE3E8] bg-white shadow-xs lg:grid-cols-12">
           {/* Colonne formulaire : prioritaire sur mobile/tablette, à droite sur desktop */}
@@ -159,6 +161,7 @@ export default function ConnexionPage() {
         Direction Générale du Commerce — Libreville, Gabon · Portail web
         collaboratif interne
       </footer>
-    </div>
+      </div>
+    </LoginSplash>
   );
 }
