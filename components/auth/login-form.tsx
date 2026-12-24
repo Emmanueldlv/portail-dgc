@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { CheckCircle2, Eye, EyeOff, Loader2, Lock, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -15,6 +15,29 @@ export function LoginForm() {
   const [memoriserSession, setMemoriserSession] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
   const [enConnexion, setEnConnexion] = useState(false);
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    setEnConnexion(false);
+    setIdentifiant("");
+    setMotDePasse("");
+    setAfficherMotDePasse(false);
+
+    function handlePageShow() {
+      setEnConnexion(false);
+      setIdentifiant("");
+      setMotDePasse("");
+      setAfficherMotDePasse(false);
+    }
+
+    window.addEventListener("pageshow", handlePageShow);
+    return () => {
+      window.removeEventListener("pageshow", handlePageShow);
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -33,13 +56,21 @@ export function LoginForm() {
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    window.setTimeout(() => {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+    }
+
+    timerRef.current = window.setTimeout(() => {
+      setIdentifiant("");
+      setMotDePasse("");
+      setAfficherMotDePasse(false);
+      setEnConnexion(false);
       router.push("/");
     }, prefersReduced ? 0 : 420);
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-5">
+    <form onSubmit={handleSubmit} noValidate autoComplete="off" className="space-y-5">
       {erreur && (
         <div
           role="alert"

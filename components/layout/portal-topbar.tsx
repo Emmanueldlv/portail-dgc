@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { Bell, ChevronDown, LogOut, Search } from "lucide-react";
 import type { NotificationApercu, UtilisateurCourant } from "@/types/portal";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -148,14 +147,14 @@ export function PortalTopbar({
             <DropdownMenuSeparator className="bg-[#DFE3E8]" />
             <DropdownMenuItem
               render={
-                <Link
+                <a
                   href="/connexion"
                   className="flex w-full items-center gap-2 text-sm text-[#475569]"
                 />
               }
             >
               <LogOut className="size-4" aria-hidden="true" />
-              <span>Revenir à la connexion</span>
+              <span>Déconnexion</span>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

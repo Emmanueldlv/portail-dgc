@@ -192,14 +192,14 @@ export function PortalSidebar({
       </nav>
 
       <div className="border-t border-[#DFE3E8] p-3">
-        <Link
+        <a
           href="/connexion"
           onClick={onNavigate}
           className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-[#475569] transition-colors hover:bg-[#F5F6F8] hover:text-[#0F172A]"
         >
           <LogOut className="size-4 shrink-0 text-[#8492A6]" aria-hidden="true" />
-          <span>Page de connexion</span>
-        </Link>
+          <span>Déconnexion</span>
+        </a>
       </div>
     </div>
   );

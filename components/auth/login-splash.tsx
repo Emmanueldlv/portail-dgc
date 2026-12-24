@@ -16,8 +16,8 @@ export function LoginSplash({ children }: { children: ReactNode }) {
       return () => window.cancelAnimationFrame(raf);
     }
 
-    const tExit = window.setTimeout(() => setPhase("exit"), 520);
-    const tDone = window.setTimeout(() => setPhase("done"), 820);
+    const tExit = window.setTimeout(() => setPhase("exit"), 2000);
+    const tDone = window.setTimeout(() => setPhase("done"), 2400);
 
     return () => {
       window.clearTimeout(tExit);
